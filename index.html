@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Kỹ Sư Dữ Liệu & Tự Động Hóa Vận Hành</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Trang web portfolio cá nhân của Kỹ sư Dữ liệu & Tự động hóa sản xuất (Analytics & Automation Engineer). Tối ưu hóa quy trình, thiết kế Data Pipeline và tự động hóa nhà máy.">
+  <meta name="keywords"
+    content="Portfolio, Analytics Engineer, Automation, Google Apps Script, Python, SQL, BigQuery, Kanban, SAP ERP, Looker Studio">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Portfolio | Kỹ Sư Dữ Liệu & Tự Động Hóa Vận Hành">
+  <meta property="og:description"
+    content="Khám phá các dự án tự động hóa vận hành, ETL Master Data từ SAP, phân tích phế phẩm và tối ưu hóa hệ thống dữ liệu sản xuất.">
+  <meta property="og:image" content="./avatar.png">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */ -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#hero" class="logo">
+        <i data-lucide="database" style="color: var(--color-primary);"></i>
+        <span>Vận Hành.data</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#hero" class="nav-link active">Trang Chủ</a></li>
+          <li><a href="#impact" class="nav-link">Thành Tựu</a></li>
+          <li><a href="#skills" class="nav-link">Kỹ Năng</a></li>
+          <li><a href="#projects" class="nav-link">Dự Án</a></li>
+          <li><a href="#about" class="nav-link">Về Tôi</a></li>
+          <li>
+            <a href="https://drive.google.com/file/d/1example-cv-link/view?usp=sharing" target="_blank"
+              class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">
+              <i data-lucide="download"></i> Tải CV (PDF)
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== */ -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-accent">
+              Khám phá dự án của mình <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#about" class="btn btn-outline">
+              Liên hệ hợp tác
+            </a>
+          </div>
+          <div class="hero-socials">
+            <span>KẾT NỐI:</span>
+            <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub">
+              <i data-lucide="github"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn">
+              <i data-lucide="linkedin"></i>
+            </a>
+            <a href="mailto:contact@yourdomain.com" class="social-link" aria-label="Email">
+              <i data-lucide="mail"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Data Pipeline Mock Graphic -->
+        <div class="hero-graphics">
+          <svg class="pipeline-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background grids/connectors -->
+            <path d="M 50 100 L 200 100 L 200 200 L 350 200" fill="none" stroke="#e2e8f0" stroke-width="3"
+              stroke-dasharray="5,5" />
+            <path d="M 50 300 L 200 300 L 200 200" fill="none" stroke="#e2e8f0" stroke-width="3"
+              stroke-dasharray="5,5" />
+
+            <!-- Active Data Pipeline Paths for Animations -->
+            <path id="pipeline-path-1" d="M 50 100 L 200 100 L 200 200 L 350 200" fill="none"
+              stroke="rgba(37, 99, 235, 0.15)" stroke-width="4" />
+            <path id="pipeline-path-2" d="M 50 300 L 200 300 L 200 200 L 350 200" fill="none"
+              stroke="rgba(6, 182, 212, 0.15)" stroke-width="4" />
+
+            <!-- Nodes (Systems) -->
+            <!-- Source 1: SAP/Web -->
+            <g class="node" transform="translate(50, 100)">
+              <circle r="24" fill="#ffffff" stroke="var(--color-primary)" stroke-width="3" />
+              <circle r="30" fill="none" stroke="var(--color-primary)" stroke-width="1.5" class="pulse-circle"
+                style="animation-delay: 0s;" />
+              <text text-anchor="middle" y="5" font-family="Outfit" font-size="10" font-weight="700"
+                fill="var(--color-text)">SAP</text>
+            </g>
+
+            <!-- Source 2: Google Sheets / IoT -->
+            <g class="node" transform="translate(50, 300)">
+              <circle r="24" fill="#ffffff" stroke="var(--color-cyan)" stroke-width="3" />
+              <circle r="30" fill="none" stroke="var(--color-cyan)" stroke-width="1.5" class="pulse-circle"
+                style="animation-delay: 1s;" />
+              <text text-anchor="middle" y="5" font-family="Outfit" font-size="10" font-weight="700"
+                fill="var(--color-text)">SHEET</text>
+            </g>
+
+            <!-- Processing: Apps Script / Python ETL -->
+            <g class="node" transform="translate(200, 200)">
+              <rect x="-35" y="-20" width="70" height="40" rx="8" fill="#ffffff" stroke="var(--color-primary)"
+                stroke-width="3" />
+              <text text-anchor="middle" y="5" font-family="Outfit" font-size="10" font-weight="700"
+                fill="var(--color-primary)">ETL PIPELINE</text>
+            </g>
+
+            <!-- Target: Looker Studio Dashboard -->
+            <g class="node" transform="translate(350, 200)">
+              <circle r="28" fill="#ffffff" stroke="var(--color-accent)" stroke-width="3" />
+              <circle r="35" fill="none" stroke="var(--color-accent)" stroke-width="1.5" class="pulse-circle"
+                style="animation-delay: 0.5s;" />
+              <text text-anchor="middle" y="5" font-family="Outfit" font-size="10" font-weight="700"
+                fill="var(--color-text)">BI DASH</text>
+            </g>
+
+            <!-- Animating Data Particles -->
+            <circle r="6" fill="var(--color-primary)" class="data-particle"
+              style="--path: 'M 50 100 L 200 100 L 200 200 L 350 200';" />
+            <circle r="4" fill="var(--color-cyan)" class="data-particle-2"
+              style="--path: 'M 50 300 L 200 300 L 200 200 L 350 200';" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         THE IMPACT BOARD
+         ========================================================================== */ -->
+    <section class="impact-board" id="impact">
+      <div class="container">
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-number">140+ Máy</div>
+            <div class="impact-label">Tự Động Hóa Kanban</div>
+            <div class="impact-desc">Khu vực TE (40 máy) &amp; IM (100 máy)</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-number">6-7 Giờ</div>
+            <div class="impact-label">Tiết Kiệm Mỗi Ca</div>
+            <div class="impact-desc">Cho toàn bộ nhà máy vận hành</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-number">100%</div>
+            <div class="impact-label">Đồng Bộ Master Data SAP</div>
+            <div class="impact-desc">Kết nối Realtime SAP &amp; Workspace</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-number">3X</div>
+            <div class="impact-label">Tốc Độ Xử Lý File</div>
+            <div class="impact-desc">Tối ưu công thức &amp; Cảnh báo Chatbot</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         MODERN DATA STACK (SKILLS)
+         ========================================================================== */ -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Công nghệ áp dụng</span>
+          <h2 class="section-title">The Modern Data Stack</h2>
+          <p class="section-subtitle">Tập trung giải quyết các bài toán dữ liệu và quy trình nội bộ bằng các công cụ tối
+            tân và tối ưu.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill Card 1 -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <i data-lucide="refresh-cw"></i>
+            </div>
+            <h3 class="skill-title">Data Integration (ETL)</h3>
+            <ul class="skill-list">
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> SAP Data
+                Extraction</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Google Apps
+                Script</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Python ETL
+                Pipelines</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> BigQuery
+                Integration</li>
+            </ul>
+          </div>
+
+          <!-- Skill Card 2 -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <i data-lucide="terminal"></i>
+            </div>
+            <h3 class="skill-title">Data Processing</h3>
+            <ul class="skill-list">
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> SQL
+                (Structured Query)</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Python
+                (Pandas / NumPy)</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Data Modeling
+                &amp; Joins</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Warehouse
+                Layering</li>
+            </ul>
+          </div>
+
+          <!-- Skill Card 3 -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <i data-lucide="bar-chart-3"></i>
+            </div>
+            <h3 class="skill-title">BI &amp; Visualization</h3>
+            <ul class="skill-list">
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Looker Studio
+                Dashboards</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Power BI
+                Analytics</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Advanced
+                Google Sheets</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> interactive
+                Filters &amp; Metrics</li>
+            </ul>
+          </div>
+
+          <!-- Skill Card 4 -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <i data-lucide="workflow"></i>
+            </div>
+            <h3 class="skill-title">Automation &amp; Dev</h3>
+            <ul class="skill-list">
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> React Vite
+                Frontend</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Chatbot
+                Triggers (TG/GG Chat)</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Git &amp;
+                CI/CD Deployments</li>
+              <li class="skill-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Automation
+                Pipelines</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PORTFOLIO SHOWROOM (PROJECTS)
+         ========================================================================== */ -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Sản phẩm thực tế</span>
+          <h2 class="section-title">Portfolio Showroom</h2>
+          <p class="section-subtitle">Chi tiết 5 dự án thực chiến tiêu biểu được mô tả theo tiêu chuẩn STAR (Problem -
+            Action - Impact).</p>
+        </div>
+
+        <div class="projects-list">
+
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-image-side">
+              <div class="diagram-preview">
+                <div class="flow-node">TE (Tuft) &amp; IM (Molding)</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node green">Zebra Web API</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node cyan">Kanban Zebra Labels</div>
+              </div>
+            </div>
+            <div class="project-info-side">
+              <div class="project-tags">
+                <span class="project-tag">Google Apps Script</span>
+                <span class="project-tag">Zebra Printer API</span>
+                <span class="project-tag">Manufacturing IoT</span>
+              </div>
+              <h3 class="project-title">Tự Động Hóa &amp; Chuẩn Hóa Nhãn Kanban Sản Xuất (TE &amp; IM)</h3>
+              <div class="project-star">
+                <div class="star-section">
+                  <div class="star-label problem">Problem</div>
+                  <div class="star-content">Quy trình ghi thẻ nhãn Kanban thủ công tại khu vực cắm lông đầu bàn chải (TE - 40 máy cắm) và ép nhựa cán bàn chải (IM - 100 máy ép) tiêu tốn lượng lớn thời gian (~1000-1250 thẻ/ca). Ghi tay vội gây sai sót mã cán (Handle ID), loại lông (Filament Type) và màu cán ở công đoạn cắm lông.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label action">Action</div>
+                  <div class="star-content">Xây dựng ứng dụng tự động hóa tính toán nhu cầu nguyên vật liệu và in nhãn Kanban đồng loạt liên kết trực tiếp thiết bị in mã vạch Zebra dựa trên dữ liệu sản xuất thực tế tại xưởng.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label impact">Impact</div>
+                  <div class="star-content impact">Tiết kiệm ~6-7 tiếng/ca cho toàn nhà máy, triệt tiêu 100% lỗi cấp phát sai mã cán &amp; màu cán ở công đoạn cắm lông, đẩy nhanh luân chuyển WIP giữa ép nhựa cán và cắm lông.</div>
+                </div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary show-diagram" data-project="0">
+                  <i data-lucide="git-branch"></i> Xem sơ đồ kiến trúc
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-image-side">
+              <div class="diagram-preview">
+                <div class="flow-node">SAP ERP Master</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node cyan">ETL Pipeline</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node green">Workspace SSOT</div>
+              </div>
+            </div>
+            <div class="project-info-side">
+              <div class="project-tags">
+                <span class="project-tag">SAP API</span>
+                <span class="project-tag">Python (ETL)</span>
+                <span class="project-tag">Google BigQuery</span>
+                <span class="project-tag">Master Data Hub</span>
+              </div>
+              <h3 class="project-title">Centralized Master Data Hub (SAP &amp; Google Workspace Cloud)</h3>
+              <div class="project-star">
+                <div class="star-section">
+                  <div class="star-label problem">Problem</div>
+                  <div class="star-content">Quản lý hàng trăm mã bán thành phẩm cán bàn chải, mã lông (Nylon, than hoạt tính), mã bao bì hộp. Kỹ sư kế hoạch mất nhiều thời gian tải thủ công các tệp Master Data lớn từ SAP (MM60, MCHB, MLGN) dưới dạng Excel/CSV, gây sai lệch định mức vật tư (BOM) khi thiết lập lệnh sản xuất cắm lông.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label action">Action</div>
+                  <div class="star-content">Thiết kế hệ thống tự động hóa trích xuất (ETL) Master Data từ SAP về Google BigQuery. Sử dụng Google Apps Script tạo hàm Custom Lookup API để đồng bộ dữ liệu realtime cho các bộ phận.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label impact">Impact</div>
+                  <div class="star-content impact">Giảm 90% thời gian tải thủ công, đồng bộ 100% BOM cán &amp; lông, đảm bảo tính nhất quán (Single Source of Truth) tránh lỗi cấp phát lông bàn chải tại xưởng TE.</div>
+                </div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary show-diagram" data-project="1">
+                  <i data-lucide="git-branch"></i> Xem sơ đồ kiến trúc
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-image-side">
+              <div class="diagram-preview">
+                <div class="flow-node">IM/TE Defect Log</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node green">Pandas Scrap Engine</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node cyan">OEE &amp; Scrap Board</div>
+              </div>
+            </div>
+            <div class="project-info-side">
+              <div class="project-tags">
+                <span class="project-tag">Python (Pandas)</span>
+                <span class="project-tag">SQL Join</span>
+                <span class="project-tag">Scrap Analytics</span>
+                <span class="project-tag">OEE Optimization</span>
+              </div>
+              <h3 class="project-title">Hệ Thống Phân Tích &amp; Cảnh Báo Tỷ Lệ Phế Phẩm (IM &amp; TE Scrap Analytics)</h3>
+              <div class="project-star">
+                <div class="star-section">
+                  <div class="star-label problem">Problem</div>
+                  <div class="star-content">Ép cán nhựa (Injection) bị lỗi ba-via, thiếu liệu. Cắm lông (Tufting) bị lỗi tuột lông, cắm lệch lỗ, mài lông chưa đạt (End-rounding defect). Dữ liệu sản lượng và phế phẩm báo theo chi tiết lỗi nằm rời rạc ở các hệ thống/file khác nhau, khiến giám sát sản xuất không biết máy cắm lông/máy ép nào đang có tỷ lệ scrap cao vượt mức cảnh báo realtime.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label action">Action</div>
+                  <div class="star-content">Sử dụng Python (Pandas) và SQL để làm sạch và Join hai nguồn dữ liệu. Phân tầng dữ liệu theo: Tháng/Tuần/Ngày -> Ca -> Cụm máy -> Mã lỗi chi tiết cán/lông. Trực quan hóa lên Looker Studio.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label impact">Impact</div>
+                  <div class="star-content impact">Phát hiện tức thời sự cố máy cắm lông/ép cán ngay trong ca để kịp thời khắc phục (Action time), giảm 35% Scrap Rate cán/lông, bảo vệ chỉ số OEE của xưởng cắm lông TE và xưởng ép nhựa IM.</div>
+                </div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary show-diagram" data-project="2">
+                  <i data-lucide="git-branch"></i> Xem sơ đồ kiến trúc
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card">
+            <div class="project-image-side">
+              <div class="diagram-preview">
+                <div class="flow-node">Shopfloor Data</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node cyan">Daily SDM Pipeline</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node green">Looker SDM Board</div>
+              </div>
+            </div>
+            <div class="project-info-side">
+              <div class="project-tags">
+                <span class="project-tag">Data Pipeline</span>
+                <span class="project-tag">Shopfloor Management</span>
+                <span class="project-tag">Looker Studio</span>
+                <span class="project-tag">OEE Metrics</span>
+              </div>
+              <h3 class="project-title">Hệ Thống Báo Cáo Điều Hành Sáng Tự Động (Daily SDM Dashboard)</h3>
+              <div class="project-star">
+                <div class="star-section">
+                  <div class="star-label problem">Problem</div>
+                  <div class="star-content">Cuộc họp giao ban Daily Shopfloor Management (SDM) 10h sáng hàng ngày yêu cầu số liệu OEE, an toàn EHS, lỗi kiểm tra lực nhổ lông (Tuft Retention Test) từ nhiều nguồn dữ liệu phân mảnh. Làm báo cáo tay trước 9h45 sáng gây chậm trễ và dễ sai sót số liệu OEE.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label action">Action</div>
+                  <div class="star-content">Thiết kế Data Pipeline tự động gom dữ liệu từ tất cả các bộ phận trước 9h45 sáng. Xây dựng Dashboard tương tác với các bộ lọc thông minh (Ngày tháng, Nhóm máy cắm/ép, Khu vực xưởng) để phục vụ cuộc họp.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label impact">Impact</div>
+                  <div class="star-content impact">Tự động hóa 100% báo cáo họp sáng, dữ liệu OEE &amp; Downtime sẵn sàng realtime, giúp Ban giám đốc nhà máy và Trưởng bộ phận phát hiện ngay điểm nghẽn (Losses) để đưa ra hành động khắc phục kịp thời.</div>
+                </div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary show-diagram" data-project="3">
+                  <i data-lucide="git-branch"></i> Xem sơ đồ kiến trúc
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card">
+            <div class="project-image-side">
+              <div class="diagram-preview">
+                <div class="flow-node">Tooling &amp; Needles</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node green">Maint Triggers</div>
+                <div class="flow-arrow"><i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i></div>
+                <div class="flow-node cyan">Chatbot Alert</div>
+              </div>
+            </div>
+            <div class="project-info-side">
+              <div class="project-tags">
+                <span class="project-tag">Google Sheets (Array)</span>
+                <span class="project-tag">Apps Script Triggers</span>
+                <span class="project-tag">Chatbot Alerts</span>
+                <span class="project-tag">Predictive Maint</span>
+              </div>
+              <h3 class="project-title">Tối Ưu Hóa Quy Trình Bảo Trì Khuôn &amp; Kim Cắm Lông (Chatbot Realtime)</h3>
+              <div class="project-star">
+                <div class="star-section">
+                  <div class="star-label problem">Problem</div>
+                  <div class="star-content">Theo dõi tiến độ bảo trì khuôn ép cán bàn chải (Molding Tooling Maintenance) và tiến độ hiệu chuẩn kim cắm lông (Tufting Needle Calibration). Việc theo dõi qua Excel với công thức phức tạp dễ bị trôi thông tin hạn bảo trì, gây dừng máy đột xuất.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label action">Action</div>
+                  <div class="star-content">Tái cấu trúc file bằng các hàm mảng tối ưu (QUERY, FILTER, MAP, LET). Viết Apps Script triggers gửi cảnh báo hạn bảo trì khuôn ép &amp; kim cắm tự động qua Telegram/Google Chat Bot.</div>
+                </div>
+                <div class="star-section">
+                  <div class="star-label impact">Impact</div>
+                  <div class="star-content impact">Tăng tốc xử lý file lên gấp 3 lần, thúc đẩy tiến độ bảo trì dự phòng khuôn/kim nhanh hơn 50%, giảm 15% sự cố dừng máy ngoài kế hoạch (Unplanned Downtime) tại xưởng IM và TE.</div>
+                </div>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-primary show-diagram" data-project="4">
+                  <i data-lucide="git-branch"></i> Xem sơ đồ kiến trúc
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT & CONTACT
+         ========================================================================== */ -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image">
+            <img src="./avatar.png" alt="Analytics Engineer Avatar" width="400" height="400">
+          </div>
+          <div class="about-text">
+            <span class="section-tag">Về Mình</span>
+            <h3>Một Kỹ Sư Giải Quyết Vấn Đề Bằng Dữ Liệu</h3>
+            <p>Mình bắt đầu sự nghiệp với vai trò kỹ sư trong nhà máy sản xuất, nơi mình nhận ra rằng các điểm nghẽn vận
+              hành lớn nhất thường nằm ở khâu thu thập, xử lý dữ liệu và các quy trình thủ công lặp đi lặp lại.</p>
+            <p>Bằng cách kết hợp kiến thức nghiệp vụ vận hành sản xuất với các công nghệ trong Modern Data Stack
+              (Python, SQL, BigQuery, Apps Script), mình chuyên xây dựng các hệ thống dữ liệu tự động, tối ưu hóa tệp
+              làm việc nặng, và kiến thiết các Dashboard điều hành trực quan hỗ trợ ra quyết định.</p>
+            <p>Mục tiêu của mình là chuyển đổi số các quy trình nhà máy, giúp tiết kiệm thời gian cho đội ngũ vận hành
+              và đem lại giá trị đo lường được bằng các con số kinh tế cụ thể.</p>
+          </div>
+        </div>
+
+        <!-- CTA & Contact Form -->
+        <div class="cta-banner">
+          <div class="cta-content">
+            <h3>Bạn đang tìm một mảnh ghép để tối ưu hóa hệ thống dữ liệu nhà máy?</h3>
+            <p>Hãy gửi một tin nhắn ngắn cho mình. Mình luôn sẵn sàng chia sẻ kinh nghiệm vận hành hoặc cùng thảo luận
+              về các giải pháp tối ưu hóa dữ liệu.</p>
+            <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem; color: #94a3b8;">
+                <i data-lucide="mail" style="color: var(--color-accent); width: 20px; height: 20px;"></i>
+                <span style="color: var(--bg-secondary); font-weight: 500;">contact@yourdomain.com</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; color: #94a3b8;">
+                <i data-lucide="phone" style="color: var(--color-accent); width: 20px; height: 20px;"></i>
+                <span style="color: var(--bg-secondary); font-weight: 500;">+84 90 123 4567</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; color: #94a3b8;">
+                <i data-lucide="map-pin" style="color: var(--color-accent); width: 20px; height: 20px;"></i>
+                <span style="color: var(--bg-secondary); font-weight: 500;">Hà Nội / Bình Dương, Việt Nam</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-container">
+            <!-- <form id="contact-form">
+              <div class="form-group">
+                <label for="name" class="form-label">Tên của bạn</label>
+                <input type="text" id="name" class="form-input" placeholder="Ví dụ: Nguyễn Văn A" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Địa chỉ email</label>
+                <input type="email" id="email" class="form-input" placeholder="Ví dụ: email@congty.com" required>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Tin nhắn</label>
+                <textarea id="message" class="form-input" placeholder="Chia sẻ nhu cầu của bạn ở đây..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width: 100%;">
+                Gửi Tin Nhắn <i data-lucide="send"></i>
+              </button>
+            </form> -->
+
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <!-- Thay KEY của bạn vào đây -->
+              <input type="hidden" name="access_key" value="TRONG_NAY_LA_KEY_WEB3FORMS_CUA_BAN">
+
+              <!-- Các trường input cũ giữ nguyên nhưng phải đảm bảo có thuộc tính name -->
+              <div class="form-group">
+                <label for="name">Họ và tên</label>
+                <input type="text" id="name" name="name" required placeholder="Nguyễn Văn A">
+              </div>
+              <div class="form-group">
+                <label for="email">Email liên hệ</label>
+                <input type="email" id="email" name="email" required placeholder="name@company.com">
+              </div>
+              <div class="form-group">
+                <label for="message">Tin nhắn</label>
+                <textarea id="message" name="message" required
+                  placeholder="Tôi muốn trao đổi về cơ hội hợp tác..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Gửi thông tin</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== */ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">
+        <span>Vận Hành.data</span>
+      </div>
+      <p>&copy; 2026. Thiết kế và phát triển bởi Kỹ sư Vận Hành. Mọi quyền được bảo lưu.</p>
+      <ul class="footer-links">
+        <li><a href="#hero" class="footer-link">Đầu trang</a></li>
+        <li><a href="#projects" class="footer-link">Dự án</a></li>
+        <li><a href="#about" class="footer-link">Về tôi</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL DIALOG (MERMAID ARCHITECTURE)
+       ========================================================================== */ -->
+  <div class="modal" id="diagram-modal" aria-hidden="true" role="dialog">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Sơ đồ Kiến trúc Dữ liệu</h3>
+        <button class="modal-close" id="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="mermaid-wrapper">
+          <div class="mermaid" id="mermaid-container">
+            <!-- Mermaid diagram will be dynamically injected here -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modal-close-btn">Đóng Sơ Đồ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SCRIPTS (LUCIDE ICONS, MERMAID.JS, INTERACTIVE SCRIPT)
+       ========================================================================== */ -->
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mermaid.js CDN for dynamic rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+  <!-- Main Logic -->
+  <script src="./script.js"></script>
+</body>
+
+</html>
